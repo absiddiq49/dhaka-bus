@@ -78,10 +78,13 @@ html[lang="bn"] * {
 @supports (-webkit-touch-callout: none) {
   body,
   html[lang="bn"] body {
-    font-family: 'Inter', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', sans-serif;
+    font-family: 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', 'Inter', sans-serif !important;
   }
   button, input, select, textarea {
-    font-family: 'Inter', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', sans-serif;
+    font-family: 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', 'Inter', sans-serif !important;
+  }
+  .bus-name {
+    font-weight: 600;
   }
 }
 button, input, select, textarea {
