@@ -54,6 +54,7 @@
     chat: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     list: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
     flag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+    shield: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
   };
 
@@ -150,7 +151,9 @@
       footerQuickLinks: 'দ্রুত লিংক',
       footerOfficial: 'জরুরি ও সরকারি তথ্য',
       footerEmergency: 'জাতীয় জরুরি সেবা: 999',
-      footerCopy: '© 2026–2027 DhakaBus • ঢাকার যাত্রীদের সুবিধার্থে নির্মিত'
+      footerCopy: '© 2026–2027 DhakaBus • ঢাকার যাত্রীদের সুবিধার্থে নির্মিত',
+      fareCardTitle: 'BRTA ভাড়া যাচাই কার্ড',
+      fareCardSub: 'বাসের ভেতরে যেকোনো সময় কন্ডাক্টরকে দেখাতে পারবেন'
     },
     en: {
       brandSub: 'Routes • Fares • Metro',
@@ -230,7 +233,9 @@
       footerQuickLinks: 'Quick Links',
       footerOfficial: 'Emergency & Official Info',
       footerEmergency: 'National Emergency: 999',
-      footerCopy: '© 2026–2027 DhakaBus • Built for Dhaka commuters'
+      footerCopy: '© 2026–2027 DhakaBus • Built for Dhaka commuters',
+      fareCardTitle: 'BRTA Fare Verification Card',
+      fareCardSub: 'Show this card anytime to verify official distance-based fare'
     }
   };
 
@@ -686,11 +691,14 @@
           <div class="route-stops-preview">${previewStops}</div>
 
           <div class="card-actions">
+            <button class="ghost-btn" data-action="fare-card" data-route="${r.id}" data-from="${leg.fromId}" data-to="${leg.toId}">
+              ${ICONS.shield} ${state.lang === 'bn' ? 'ভাড়া কার্ড' : 'Fare Card'}
+            </button>
             <button class="ghost-btn" data-action="details" data-route="${r.id}" data-from="${leg.fromId}" data-to="${leg.toId}">
-              ${ICONS.list} ${state.lang === 'bn' ? 'সব স্টপেজ দেখুন' : 'View stops'}
+              ${ICONS.list} ${state.lang === 'bn' ? 'সব স্টপেজ' : 'Stops'}
             </button>
             <button class="ghost-btn" data-action="report" data-route="${r.id}">
-              ${ICONS.flag} ${state.lang === 'bn' ? 'ভাড়া / আপডেট রিপোর্ট' : 'Report fare/status'}
+              ${ICONS.flag} ${state.lang === 'bn' ? 'রিপোর্ট' : 'Report'}
             </button>
           </div>
         </article>`;
@@ -928,12 +936,56 @@
 
     document.getElementById('detailModalBody').innerHTML = `
       <p class="muted" style="margin-bottom:10px">${state.lang === 'bn' ? r.noteBn : r.noteEn}</p>
-      <div style="margin-bottom:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px">
         <span class="tag tag-status-${comm.status}">${statusInfo(comm.status)}</span>
+        ${fromId && toId ? `<button class="ghost-btn" data-action="fare-card" data-route="${r.id}" data-from="${fromId}" data-to="${toId}">${ICONS.shield} ${state.lang === 'bn' ? 'BRTA ভাড়া কার্ড দেখান' : 'Show BRTA Fare Card'}</button>` : ''}
       </div>
       <div class="metro-timeline" style="border-color:${r.color}">${timelineHtml}</div>
     `;
     document.getElementById('detailModal').style.display = 'flex';
+  }
+
+  function openFareCardModal(routeId, fromId, toId) {
+    const r = routeMap.get(routeId);
+    if (!r) return;
+    const leg = findLeg(r, fromId, toId);
+    if (!leg) return;
+    const isMetro = r.type === 'metro';
+    document.getElementById('fareCardBody').innerHTML = `
+      <div class="proof-banner">
+        <div class="proof-route">${stopName(fromId)} → ${stopName(toId)}</div>
+        <div class="proof-bus">${routeName(r)} • ${leg.km} ${state.lang === 'bn' ? 'কিমি' : 'km'}</div>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-box main">
+          <span class="lbl">${isMetro ? (state.lang === 'bn' ? 'সিঙ্গেল টিকিট' : 'Single Ticket') : (state.lang === 'bn' ? 'BRTA নির্ধারিত' : 'BRTA Rate')}</span>
+          <span class="val">৳${leg.fares.brta}</span>
+        </div>
+        <div class="proof-box">
+          <span class="lbl">${leg.fares.passLabel}</span>
+          <span class="val">৳${leg.fares.student}</span>
+        </div>
+        <div class="proof-box">
+          <span class="lbl">${state.lang === 'bn' ? 'সর্বনিম্ন ভাড়া' : 'Min. Fare'}</span>
+          <span class="val">৳${isMetro ? MIN_METRO_FARE : MIN_BUS_FARE}</span>
+        </div>
+      </div>
+      <div class="info-callout">
+        ${isMetro
+          ? (state.lang === 'bn'
+              ? 'মেট্রো রেল (MRT Line-6)-এর দূরত্বভিত্তিক আনুমানিক ভাড়া। MRT/Rapid Pass ব্যবহারে ১০% ছাড় পাওয়া যায়।'
+              : 'Estimated MRT Line-6 distance-based fare. 10% discount applies with MRT/Rapid Pass.')
+          : (state.lang === 'bn'
+              ? `BRTA গাইডলাইন অনুযায়ী ঢাকা সিটি বাসে আনুমানিক ৳${BRTA_RATE_PER_KM}/কিমি এবং সর্বনিম্ন ভাড়া ৳১০। স্টুডেন্ট হাফ ভাড়ার জন্য বৈধ আইডি দেখান। অতিরিক্ত ভাড়া দাবি করলে ৯৯৯-এ অভিযোগ করুন।`
+              : `Per BRTA guidelines (~৳${BRTA_RATE_PER_KM}/km, minimum ৳10). Valid student ID required for half fare. Report overcharging to 999.`)}
+      </div>
+      <div class="proof-actions">
+        <a href="tel:999" class="proof-call-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> ${state.lang === 'bn' ? 'অভিযোগ: 999' : 'Call 999'}</a>
+        <a href="https://brta.gov.bd" target="_blank" rel="noopener noreferrer" class="proof-brta-btn">${state.lang === 'bn' ? 'BRTA চার্ট ↗' : 'BRTA Chart ↗'}</a>
+      </div>
+    `;
+    document.getElementById('detailModal').style.display = 'none';
+    document.getElementById('fareCardModal').style.display = 'flex';
   }
 
   function openReportModal(routeId) {
@@ -1099,7 +1151,9 @@
     document.body.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (btn) {
-        if (btn.dataset.action === 'details') {
+        if (btn.dataset.action === 'fare-card') {
+          openFareCardModal(btn.dataset.route, btn.dataset.from, btn.dataset.to);
+        } else if (btn.dataset.action === 'details') {
           openDetailModal(btn.dataset.route, btn.dataset.from || null, btn.dataset.to || null);
         } else if (btn.dataset.action === 'report') {
           openReportModal(btn.dataset.route);
@@ -1173,6 +1227,9 @@
     document.getElementById('closeAddBusModal').addEventListener('click', () => {
       document.getElementById('addBusModal').style.display = 'none';
     });
+    document.getElementById('closeFareCardModal').addEventListener('click', () => {
+      document.getElementById('fareCardModal').style.display = 'none';
+    });
     document.getElementById('addStopToBusBtn').addEventListener('click', () => {
       const id = document.getElementById('newBusStopSelect').value;
       if (!id) return;
@@ -1229,7 +1286,7 @@
       }
       showToast(state.lang === 'bn' ? `"${name}" বাসটি যোগ করা হয়েছে!` : `"${name}" added!`);
     });
-    ['detailModal', 'reportModal', 'addBusModal'].forEach((id) => {
+    ['detailModal', 'reportModal', 'addBusModal', 'fareCardModal'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) e.target.style.display = 'none';
       });

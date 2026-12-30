@@ -434,6 +434,20 @@
     </div>
   </div>
 
+  <!-- BRTA Official Fare Proof Card Modal (Show to Conductor) -->
+  <div id="fareCardModal" class="modal-backdrop" role="dialog" aria-modal="true" style="display:none">
+    <div class="modal-sheet fare-proof-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 data-i18n="fareCardTitle">BRTA ভাড়া যাচাই কার্ড</h3>
+          <p class="muted" data-i18n="fareCardSub">বাসের ভেতরে যেকোনো সময় কন্ডাক্টরকে দেখাতে পারবেন</p>
+        </div>
+        <button class="close-btn" id="closeFareCardModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="fareCardBody"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
