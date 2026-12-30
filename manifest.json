@@ -1,0 +1,17 @@
+{
+  "name": "DhakaBus — রুট, ভাড়া ও মেট্রো গাইড",
+  "short_name": "DhakaBus",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "description": "ঢাকার লোকাল বাস রুট, BRTA ভাড়া বনাম বাস্তব ভাড়া, স্টুডেন্ট হাফ ভাড়া ও মেট্রো রেল কম্বো গাইড।"
+}

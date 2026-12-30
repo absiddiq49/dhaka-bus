@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DhakaBus — ঢাকার বাস রুট, ভাড়া ও মেট্রো গাইড</title>
+  <meta name="description" content="ঢাকার লোকাল বাস রুট, BRTA ভাড়া বনাম বাস্তব ভাড়া, স্টুডেন্ট হাফ ভাড়া, মেট্রো রেল (MRT-6) ও কমিউনিটি আপডেট।" />
+  <meta name="theme-color" content="#047857" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="brandHome" aria-label="DhakaBus Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6v6"></path>
+            <path d="M16 6v6"></path>
+            <path d="M2 12h20"></path>
+            <path d="M18 18h2a2 2 0 0 0 2-2v-7a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v7a2 2 0 0 0 2 2h2"></path>
+            <circle cx="8" cy="18" r="2"></circle>
+            <circle cx="16" cy="18" r="2"></circle>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">DhakaBus <span class="brand-pill" id="routeCountBadge">40 রুট</span></span>
+          <span class="brand-sub" data-i18n="brandSub">রুট • ভাড়া • মেট্রো</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="search" data-i18n="navSearch">রুট খুঁজুন</button>
+        <button class="nav-tab" data-view="buses" data-i18n="navBuses">সব বাস</button>
+        <button class="nav-tab" data-view="metro" data-i18n="navMetro">মেট্রো ও ক্যালকুলেটর</button>
+        <button class="nav-tab" data-view="saved" data-i18n="navSaved">সেভড</button>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:999" class="helpline-pill" title="জাতীয় জরুরি সেবা / অভিযোগ">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>999</span>
+        </a>
+        <button id="langToggle" class="pill-btn" title="Switch language">EN</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Theme">
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- VIEW 1: SEARCH & RESULTS -->
+    <section id="view-search" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h1 data-i18n="heroTitle">ঢাকার কোন বাস কোথায় যায়, আসল ভাড়া কত?</h1>
+          <p data-i18n="heroDesc">বাংলা, English বা Banglish-এ স্টপেজ লিখুন — BRTA ভাড়া, বাস্তব ভাড়া, স্টুডেন্ট হাফ ও মেট্রো রেল কম্বো এক জায়গায়।</p>
+        </div>
+
+        <form id="routeSearchForm" class="search-form" autocomplete="off">
+          <div class="search-inputs">
+            <div class="input-group">
+              <span class="dot dot-from" aria-hidden="true"></span>
+              <label for="fromInput" class="sr-only" data-i18n="fromLabel">কোথা থেকে</label>
+              <input id="fromInput" type="text" placeholder="কোথা থেকে? (যেমন: মিরপুর ১০ / mirpur 10)" />
+              <button type="button" class="clear-btn" data-target="fromInput" aria-label="Clear origin">×</button>
+              <div id="fromDropdown" class="autocomplete-list" role="listbox"></div>
+            </div>
+
+            <button type="button" id="swapBtn" class="swap-btn" aria-label="Swap origin and destination" title="অদলবদল করুন">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16V4M7 4L3 8M7 4L11 8"></path>
+                <path d="M17 8V20M17 20L21 16M17 20L13 16"></path>
+              </svg>
+            </button>
+
+            <div class="input-group">
+              <span class="dot dot-to" aria-hidden="true"></span>
+              <label for="toInput" class="sr-only" data-i18n="toLabel">কোথায় যাবেন</label>
+              <input id="toInput" type="text" placeholder="কোথায় যাবেন? (যেমন: মতিঝিল / motijheel)" />
+              <button type="button" class="clear-btn" data-target="toInput" aria-label="Clear destination">×</button>
+              <div id="toDropdown" class="autocomplete-list" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="search-actions">
+            <label class="toggle-chip">
+              <input type="checkbox" id="studentModeToggle" />
+              <span class="chip-with-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span data-i18n="studentMode">স্টুডেন্ট হাফ ভাড়া</span>
+              </span>
+            </label>
+            <button type="submit" class="primary-btn" id="searchBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <span data-i18n="searchBtn">বাস ও ভাড়া দেখুন</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="popular-wrap">
+          <span class="popular-label" data-i18n="popularLabel">জনপ্রিয় রুট:</span>
+          <div id="popularChips" class="chip-row"></div>
+        </div>
+      </div>
+
+      <!-- Results section -->
+      <div id="resultsSection" class="results-section" style="display:none">
+        <div class="results-header">
+          <div>
+            <h2 id="resultsTitle">—</h2>
+            <p id="resultsSubtitle" class="muted"></p>
+          </div>
+          <div class="results-controls">
+            <button id="saveSearchBtn" class="ghost-btn" title="Save this route">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="saveRoute">সেভ করুন</span>
+            </button>
+            <button id="shareSearchBtn" class="ghost-btn" title="Share this route">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+              <span data-i18n="shareRoute">শেয়ার</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist">
+          <button class="filter-chip active" data-filter="all" data-i18n="filterAll">সব অপশন</button>
+          <button class="filter-chip" data-filter="cheapest" data-i18n="filterCheapest">কম ভাড়া</button>
+          <button class="filter-chip" data-filter="fastest" data-i18n="filterFastest">দ্রুততম</button>
+          <button class="filter-chip" data-filter="metro" data-i18n="filterMetro">শুধু মেট্রো</button>
+          <button class="filter-chip" data-filter="transfer" data-i18n="filterTransfer">১-ট্রান্সফার কম্বো</button>
+        </div>
+
+        <div id="resultsList" class="card-grid"></div>
+      </div>
+
+      <!-- Quick Value Props (shown before first search) -->
+      <div id="homeTips" class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon green" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </div>
+          <h3 data-i18n="tip1Title">BRTA বনাম বাস্তব ভাড়া</h3>
+          <p data-i18n="tip1Desc">কাগজের চার্ট আর কন্ডাক্টরের বাস্তব ভাড়া পাশাপাশি দেখুন এবং বেশি নিলে রিপোর্ট করুন।</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
+          </div>
+          <h3 data-i18n="tip2Title">বাস + মেট্রো ১-ট্রান্সফার</h3>
+          <p data-i18n="tip2Desc">সরাসরি বাস না থাকলে কোথায় নামবেন এবং কোন বাস বা মেট্রোতে উঠবেন তা সহজেই দেখুন।</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 data-i18n="tip3Title">কমিউনিটি লাইভ আপডেট</h3>
+          <p data-i18n="tip3Desc">কোন রুটে এখন জ্যাম, বাস কম বা বাড়তি ভাড়া নেওয়া হচ্ছে—যাত্রীদের রিপোর্টে সব তাজা থাকে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ALL BUSES DIRECTORY -->
+    <section id="view-buses" class="view">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="allBusesTitle">ঢাকার সকল বাস ও রুট লিস্ট</h2>
+          <p class="muted" data-i18n="allBusesDesc">বাসের নাম বা এলাকার নাম লিখে ফিল্টার করুন। যেকোনো কার্ডে ট্যাপ করে সব স্টপেজ দেখুন।</p>
+        </div>
+        <div class="search-inline" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="busFilterInput" type="text" placeholder="বাস বা এলাকা খুঁজুন..." />
+          <button type="button" id="openAddBusBtn" class="primary-btn" style="height:42px;padding:0 16px;font-size:0.88rem">
+            <span data-i18n="addBusBtn">＋ নতুন বাস যোগ করুন</span>
+          </button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-chip active" data-type="all" data-i18n="typeAll">সব</button>
+        <button class="filter-chip" data-type="local" data-i18n="typeLocal">লোকাল</button>
+        <button class="filter-chip" data-type="seating" data-i18n="typeSeating">সিটিং / গেটলক</button>
+        <button class="filter-chip" data-type="brtc" data-i18n="typeBrtc">BRTC / ট্রাস্ট</button>
+        <button class="filter-chip" data-type="metro" data-i18n="typeMetro">মেট্রো রেল</button>
+      </div>
+      <div id="allBusesGrid" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 3: METRO & BRTA FARE CALCULATOR -->
+    <section id="view-metro" class="view">
+      <div class="two-col">
+        <!-- BRTA Fare Calculator -->
+        <div class="panel-card">
+          <div class="panel-badge green" data-i18n="calcBadge">তাৎক্ষণিক যাচাই</div>
+          <h2 data-i18n="calcTitle">BRTA বাস ভাড়া ক্যালকুলেটর</h2>
+          <p class="muted" data-i18n="calcDesc">কন্ডাক্টরের সাথে ভাড়া নিয়ে তর্ক হলে সাথে সাথে দূরত্ব (কিমি) দিয়ে আসল ভাড়া মিলিয়ে নিন।</p>
+
+          <div class="calc-control">
+            <label for="kmSlider"><span data-i18n="distanceLabel">দূরত্ব (কিলোমিটার)</span>: <strong id="kmValue">8.0 km</strong></label>
+            <input type="range" id="kmSlider" min="1" max="35" step="0.5" value="8" />
+            <div class="range-marks"><span>1 km</span><span>15 km</span><span>35 km</span></div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-box">
+              <span class="calc-label" data-i18n="brtaRateLabel">BRTA নির্ধারিত (~৳2.45/কিমি)</span>
+              <span class="calc-value" id="calcBrtaFare">৳20</span>
+            </div>
+            <div class="calc-box highlight">
+              <span class="calc-label" data-i18n="studentRateLabel">স্টুডেন্ট হাফ (ID সহ)</span>
+              <span class="calc-value" id="calcStudentFare">৳10</span>
+            </div>
+            <div class="calc-box">
+              <span class="calc-label" data-i18n="typicalRealLabel">সিটিং / বাস্তব আনুমানিক</span>
+              <span class="calc-value" id="calcRealFare">৳25</span>
+            </div>
+          </div>
+
+          <div class="calc-divider"><span data-i18n="metroCalcTitle">মেট্রো রেল (MRT Line-6) ভাড়া</span></div>
+          <div class="calc-results metro-calc-grid">
+            <div class="calc-box metro-box">
+              <span class="calc-label" data-i18n="metroSingleLabel">সিঙ্গেল টিকিট (~৳5/কিমি)</span>
+              <span class="calc-value" id="calcMetroFare">৳40</span>
+            </div>
+            <div class="calc-box highlight">
+              <span class="calc-label" data-i18n="metroPassLabel">MRT / Rapid Pass (১০% ছাড়)</span>
+              <span class="calc-value" id="calcMetroPassFare">৳36</span>
+            </div>
+          </div>
+
+          <div class="metro-station-calc">
+            <span class="calc-label" style="font-weight:600;margin-bottom:6px;display:block" data-i18n="metroStationCalcLabel">স্টেশন দিয়ে মেট্রো ভাড়া যাচাই করুন:</span>
+            <div class="metro-select-row">
+              <select id="mrtFromSelect" aria-label="Metro origin station"></select>
+              <span class="muted">→</span>
+              <select id="mrtToSelect" aria-label="Metro destination station"></select>
+            </div>
+            <div id="mrtStationFareResult" class="mrt-fare-result"></div>
+          </div>
+
+          <div class="info-callout">
+            <strong class="inline-icon-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span data-i18n="disputeTitle">যাত্রী অধিকার নোট:</span>
+            </strong>
+            <span data-i18n="disputeBody">সর্বনিম্ন বাস ভাড়া ৳১০। স্টুডেন্ট হাফ ভাড়ার জন্য বৈধ শিক্ষাপ্রতিষ্ঠানের আইডি কার্ড সাথে রাখা জরুরি। অতিরিক্ত ভাড়া চাইলে BRTA বা ৯৯৯-এ অভিযোগ জানানো যায়।</span>
+          </div>
+        </div>
+
+        <!-- MRT Line-6 Panel -->
+        <div class="panel-card">
+          <div class="panel-badge emerald">MRT Line-6</div>
+          <h2 data-i18n="metroTitle">ঢাকা মেট্রো রেল স্টেশন তালিকা</h2>
+          <p class="muted" data-i18n="metroDesc">উত্তরা উত্তর → মতিঝিল (২০.১ কিমি • আনুমানিক সময় ৩২–৩৫ মিনিট)। MRT/Rapid Pass-এ ১০% ছাড়।</p>
+          <div id="metroStationList" class="metro-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SAVED ROUTES -->
+    <section id="view-saved" class="view">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="savedTitle">সেভ করা প্রতিদিনের রুট</h2>
+          <p class="muted" data-i18n="savedDesc">আপনার ব্রাউজারে সেভ থাকে — ইন্টারনেট স্লো থাকলেও এক ক্লিকে খুলে যাবে।</p>
+        </div>
+      </div>
+      <div id="savedList" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="brand-icon sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6v6M16 6v6M2 12h20"></path>
+                <path d="M18 18h2a2 2 0 0 0 2-2v-7a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v7a2 2 0 0 0 2 2h2"></path>
+                <circle cx="8" cy="18" r="2"></circle>
+                <circle cx="16" cy="18" r="2"></circle>
+              </svg>
+            </div>
+            <strong>DhakaBus</strong>
+          </div>
+          <p class="footer-desc" data-i18n="footerTagline">ঢাকার যাত্রীদের জন্য সহজ বাস রুট, BRTA বনাম বাস্তব ভাড়া এবং মেট্রো রেল কম্বো গাইড।</p>
+          <div class="footer-meta">
+            <span data-i18n="footerLocation">ঢাকা, বাংলাদেশ</span>
+            <span id="footerStats">55 স্টপেজ • 40 রুট</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerQuickLinks">দ্রুত লিংক</h4>
+          <button type="button" class="footer-link" data-footer-view="search" data-i18n="navSearch">রুট খুঁজুন</button>
+          <button type="button" class="footer-link" data-footer-view="buses" data-i18n="navBuses">সব বাস</button>
+          <button type="button" class="footer-link" data-footer-view="metro" data-i18n="navMetro">মেট্রো ও ক্যালকুলেটর</button>
+          <button type="button" class="footer-link" data-footer-view="saved" data-i18n="navSaved">সেভড</button>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerOfficial">জরুরি ও সরকারি তথ্য</h4>
+          <a class="footer-link" href="tel:999" data-i18n="footerEmergency">জাতীয় জরুরি সেবা: 999</a>
+          <a class="footer-link" href="https://brta.gov.bd" target="_blank" rel="noopener noreferrer">BRTA (brta.gov.bd) ↗</a>
+          <a class="footer-link" href="https://dmtcl.gov.bd" target="_blank" rel="noopener noreferrer">DMTCL মেট্রো রেল ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="disclaimer">ডিসক্লেইমার: এখানে দেখানো রুট ও ভাড়ার হিসাব BRTA রেট ও প্রচলিত ঢাকা সিটি রুটের ওপর ভিত্তি করে আনুমানিক তথ্য। বাস্তব ভাড়া ও রুট সময়ে সময়ে পরিবর্তিত হতে পারে — ইউজার রিপোর্ট দিয়ে আপডেট রাখুন।</p>
+        <p class="footer-copy" data-i18n="footerCopy">© 2026–2027 DhakaBus • ঢাকার যাত্রীদের সুবিধার্থে নির্মিত</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-btn active" data-view="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <span data-i18n="mNavSearch">খুঁজুন</span>
+    </button>
+    <button class="bottom-btn" data-view="buses">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M16 6v6M2 12h20"></path><rect x="3" y="4" width="18" height="14" rx="3"></rect><circle cx="8" cy="18" r="2"></circle><circle cx="16" cy="18" r="2"></circle></svg>
+      <span data-i18n="mNavBuses">সব বাস</span>
+    </button>
+    <button class="bottom-btn" data-view="metro">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 10h8M8 14h2M14 14h2M8 18h2M14 18h2"></path></svg>
+      <span data-i18n="mNavMetro">মেট্রো/ভাড়া</span>
+    </button>
+    <button class="bottom-btn" data-view="saved">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+      <span data-i18n="mNavSaved">সেভড</span>
+    </button>
+  </nav>
+
+  <!-- Route Details Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" style="display:none">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="detailModalTitle"></div>
+        <button class="close-btn" id="closeDetailModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Community Report Modal -->
+  <div id="reportModal" class="modal-backdrop" role="dialog" aria-modal="true" style="display:none">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 data-i18n="reportTitle">ভাড়া বা লাইভ আপডেট রিপোর্ট করুন</h3>
+          <p id="reportBusName" class="muted"></p>
+        </div>
+        <button class="close-btn" id="closeReportModal" aria-label="Close">×</button>
+      </div>
+      <form id="reportForm" class="modal-body">
+        <input type="hidden" id="reportRouteId" />
+        <div class="form-field">
+          <label for="reportStatus" data-i18n="reportStatusLabel">এখন এই রুটের অবস্থা কেমন?</label>
+          <select id="reportStatus">
+            <option value="normal" data-i18n="stNormal">স্বাভাবিক (বাস পাওয়া যাচ্ছে)</option>
+            <option value="traffic" data-i18n="stTraffic">তীব্র জ্যাম / দেরি হচ্ছে</option>
+            <option value="low" data-i18n="stLow">বাস কম / ভিড় বেশি</option>
+            <option value="issue" data-i18n="stIssue">রুট পরিবর্তন / বন্ধ</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reportFare" data-i18n="reportFareLabel">আপনি বাস্তবে কত ভাড়া দিলেন? (ঐচ্ছিক, ৳)</label>
+          <input id="reportFare" type="number" min="5" max="200" step="5" placeholder="যেমন: 30" />
+        </div>
+        <div class="form-field">
+          <label for="reportNote" data-i18n="reportNoteLabel">ছোট টিপস (ঐচ্ছিক)</label>
+          <input id="reportNote" type="text" maxlength="100" placeholder="যেমন: সিটিং বলে ৫ টাকা বেশি নিয়েছে" />
+        </div>
+        <button type="submit" class="primary-btn full" data-i18n="submitReport">রিপোর্ট সেভ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Missing Bus Modal -->
+  <div id="addBusModal" class="modal-backdrop" role="dialog" aria-modal="true" style="display:none">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 data-i18n="addBusTitle">নতুন/মিসিং বাস যোগ করুন</h3>
+          <p class="muted" data-i18n="addBusSub">যে বাস এখানে নেই, তার রুট যোগ করলে সাথে সাথে সার্চে দেখাবে।</p>
+        </div>
+        <button class="close-btn" id="closeAddBusModal" aria-label="Close">×</button>
+      </div>
+      <form id="addBusForm" class="modal-body">
+        <div class="form-field">
+          <label for="newBusName" data-i18n="newBusNameLabel">বাসের নাম (বাংলা বা English) *</label>
+          <input id="newBusName" type="text" required maxlength="60" placeholder="যেমন: লাব্বাইক / 13 নম্বর বাস" />
+        </div>
+        <div class="form-field">
+          <label for="newBusType" data-i18n="newBusTypeLabel">বাসের ধরন</label>
+          <select id="newBusType">
+            <option value="local" data-i18n="typeLocal">লোকাল</option>
+            <option value="seating" data-i18n="typeSeating">সিটিং / গেটলক</option>
+            <option value="brtc" data-i18n="typeBrtc">BRTC / ট্রাস্ট</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label data-i18n="newBusStopsLabel">স্টপেজ নির্বাচন করুন (ক্রমানুসারে কমপক্ষে ২টি) *</label>
+          <div class="stop-picker-row">
+            <select id="newBusStopSelect"></select>
+            <button type="button" id="addStopToBusBtn" class="ghost-btn" style="height:44px;white-space:nowrap">＋ যোগ</button>
+          </div>
+          <div id="selectedStopsChips" class="selected-stops-wrap"></div>
+        </div>
+        <div class="form-field">
+          <label for="newBusNote" data-i18n="newBusNoteLabel">সংক্ষিপ্ত নোট / টিপস (ঐচ্ছিক)</label>
+          <input id="newBusNote" type="text" maxlength="120" placeholder="যেমন: সকাল ৬টা থেকে রাত ১০টা চলে" />
+        </div>
+        <button type="submit" class="primary-btn full" data-i18n="saveNewBusBtn">বাসটি সেভ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
