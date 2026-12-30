@@ -13,16 +13,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
-  <!-- Animated Brand Splash Screen -->
+  <!-- Full-Screen Animated Brand Splash Screen -->
   <div id="splashScreen" class="splash-screen" aria-hidden="true">
+    <div class="splash-bg-orb orb-1"></div>
+    <div class="splash-bg-orb orb-2"></div>
     <div class="splash-content">
       <div class="splash-logo-wrap">
         <div class="splash-ring"></div>
+        <div class="splash-ring ring-delay"></div>
         <div class="splash-logo">
-          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 6v6"></path>
             <path d="M16 6v6"></path>
             <path d="M2 12h20"></path>
@@ -33,7 +36,8 @@
         </div>
       </div>
       <div class="splash-title">DhakaBus</div>
-      <div class="splash-sub">ঢাকার বাস রুট • ভাড়া • মেট্রো</div>
+      <div class="splash-motto">সঠিক রুট, ন্যায্য ভাড়া — নিশ্চিন্ত ঢাকার যাত্রা</div>
+      <div class="splash-tags">৪৫ রুট • BRTA ভাড়া কার্ড • মেট্রো রেল</div>
       <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     </div>
   </div>
@@ -472,7 +476,7 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="data.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

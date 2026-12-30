@@ -1046,10 +1046,12 @@
   document.addEventListener('DOMContentLoaded', () => {
     const splash = document.getElementById('splashScreen');
     if (splash) {
+      document.body.style.overflow = 'hidden';
       setTimeout(() => {
         splash.classList.add('hide');
-        setTimeout(() => splash.remove(), 500);
-      }, 1000);
+        document.body.style.overflow = '';
+        setTimeout(() => splash.remove(), 550);
+      }, 2100);
     }
 
     applyTheme();

@@ -78,94 +78,141 @@ button, input, select, textarea {
   line-height: 1.5;
 }
 
-/* Professional Animated Splash Screen */
+/* Professional Full-Screen Animated Splash Screen */
 .splash-screen {
   position: fixed;
   inset: 0;
-  z-index: 999;
-  background: var(--hero-grad);
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  background: linear-gradient(155deg, #042f2e 0%, #064e3b 42%, #047857 100%);
   display: grid;
   place-items: center;
+  padding: 24px;
+  overflow: hidden;
   color: #fff;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
 }
 .splash-screen.hide {
   opacity: 0;
+  transform: scale(1.03);
   visibility: hidden;
   pointer-events: none;
 }
+.splash-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.splash-bg-orb.orb-1 {
+  width: 320px; height: 320px;
+  background: #10b981;
+  top: -80px; right: -80px;
+  animation: orbFloat 6s ease-in-out infinite alternate;
+}
+.splash-bg-orb.orb-2 {
+  width: 280px; height: 280px;
+  background: #0ea5e9;
+  bottom: -90px; left: -70px;
+  animation: orbFloat 7s ease-in-out infinite alternate-reverse;
+}
 .splash-content {
+  position: relative;
+  z-index: 2;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  max-width: 420px;
 }
 .splash-logo-wrap {
   position: relative;
-  width: 84px;
-  height: 84px;
+  width: 112px;
+  height: 112px;
   display: grid;
   place-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 .splash-ring {
   position: absolute;
   inset: -6px;
-  border-radius: 26px;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  animation: splashPulse 1.2s ease-out infinite;
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  animation: splashPulse 1.8s ease-out infinite;
+}
+.splash-ring.ring-delay {
+  animation-delay: 0.65s;
 }
 .splash-logo {
-  width: 78px;
-  height: 78px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(8px);
+  width: 98px;
+  height: 98px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .splash-title {
   font-family: 'Inter', sans-serif;
-  font-size: 1.85rem;
+  font-size: clamp(2rem, 6vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  animation: splashFadeUp 0.55s 0.1s ease both;
+  animation: splashFadeUp 0.65s 0.12s ease both;
 }
-.splash-sub {
-  font-size: 0.96rem;
-  color: rgba(255, 255, 255, 0.88);
-  animation: splashFadeUp 0.55s 0.18s ease both;
+.splash-motto {
+  font-size: clamp(1.02rem, 3.6vw, 1.2rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.96);
+  line-height: 1.5;
+  animation: splashFadeUp 0.65s 0.24s ease both;
+}
+.splash-tags {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 5px 14px;
+  border-radius: 999px;
+  animation: splashFadeUp 0.65s 0.34s ease both;
 }
 .splash-bar {
-  width: 140px;
+  width: 170px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
   overflow: hidden;
-  margin-top: 8px;
+  margin-top: 12px;
+  animation: splashFadeUp 0.65s 0.38s ease both;
 }
 .splash-bar-fill {
   height: 100%;
   width: 0;
-  background: #fff;
+  background: linear-gradient(90deg, #a7f3d0, #ffffff);
   border-radius: 999px;
-  animation: splashLoad 0.95s ease-out forwards;
+  animation: splashLoad 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes orbFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(20px, 16px) scale(1.1); }
 }
 @keyframes splashPop {
-  from { opacity: 0; transform: scale(0.7); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: scale(0.65) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 @keyframes splashPulse {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  100% { transform: scale(1.22); opacity: 0; }
+  0% { transform: scale(0.95); opacity: 0.72; }
+  100% { transform: scale(1.36); opacity: 0; }
 }
 @keyframes splashFadeUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes splashLoad {
@@ -173,7 +220,7 @@ button, input, select, textarea {
   to { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .splash-ring, .splash-logo, .splash-title, .splash-sub, .splash-bar-fill { animation: none; }
+  .splash-ring, .splash-logo, .splash-title, .splash-motto, .splash-tags, .splash-bar, .splash-bar-fill, .splash-bg-orb { animation: none; }
 }
 
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
