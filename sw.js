@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dhakabus-v14';
+const CACHE_NAME = 'dhakabus-v15';
 const ASSETS = [
   './',
   './index.html',

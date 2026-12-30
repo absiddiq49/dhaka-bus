@@ -73,6 +73,17 @@ body {
 html[lang="bn"] * {
   letter-spacing: 0 !important;
 }
+/* iOS Safari / WebKit fix: Noto Sans Bengali variable font breaks conjunct shaping on iPhone.
+   Use native Kohinoor Bangla / Bangla Sangam MN on iOS, keeping Noto Sans Bengali on Android & Windows. */
+@supports (-webkit-touch-callout: none) {
+  body,
+  html[lang="bn"] body {
+    font-family: 'Inter', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', sans-serif;
+  }
+  button, input, select, textarea {
+    font-family: 'Inter', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', sans-serif;
+  }
+}
 button, input, select, textarea {
   font-family: inherit;
   line-height: 1.55;
