@@ -59,7 +59,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
 body {
   font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
   background: var(--bg);
@@ -76,7 +76,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px); }
 .muted { color: var(--muted); font-size: 0.88rem; margin: 2px 0 0; }
 
 /* Header */
@@ -371,7 +371,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .route-card-top {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
 }
-.bus-identity { display: flex; gap: 11px; align-items: flex-start; min-width: 0; }
+.bus-identity { display: flex; gap: 11px; align-items: flex-start; min-width: 0; flex: 1; }
+.bus-identity > div { min-width: 0; }
 .bus-icon-box {
   width: 36px; height: 36px; border-radius: 10px;
   color: #fff; display: grid; place-items: center;
@@ -380,7 +381,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .bus-name {
   margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.3;
-  color: var(--text);
+  color: var(--text); overflow-wrap: anywhere;
 }
 .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; }
 .tag {
@@ -654,6 +655,45 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .empty-state h3 { margin: 8px 0 4px; }
 .empty-state p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
+/* Full Multi-Device Responsive Breakpoints */
+@media (max-width: 420px) {
+  .header-inner { height: 58px; gap: 8px; }
+  .brand-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .brand-title { font-size: 1.02rem; }
+  .brand-sub { font-size: 0.7rem; }
+  .hero-card { padding: 16px 12px 14px; border-radius: 16px; }
+  .hero-text h1 { font-size: 1.24rem; }
+  .hero-text p { font-size: 0.86rem; }
+  .search-form { padding: 12px; }
+  .input-group input { height: 46px; font-size: 0.92rem; }
+  .search-actions { flex-direction: column; align-items: stretch; }
+  .search-actions .primary-btn { width: 100%; }
+  .toggle-chip { justify-content: center; }
+  .route-card { padding: 14px 12px; }
+  .route-card-top { gap: 8px; }
+  .fare-box { min-width: 64px; padding: 5px 8px; }
+  .fare-main { font-size: 1.14rem; }
+  .fare-grid { gap: 6px; }
+  .fare-pill { padding: 6px 4px; }
+  .fare-pill-label { font-size: 0.66rem; }
+  .fare-pill-val { font-size: 0.88rem; }
+  .calc-results { grid-template-columns: 1fr; }
+  .metro-calc-grid { grid-template-columns: repeat(2, 1fr); }
+  .metro-select-row { grid-template-columns: 1fr; }
+  .metro-select-row > span { text-align: center; transform: rotate(90deg); }
+  .search-inline { width: 100%; }
+  .search-inline input { width: 100%; }
+  .search-inline .primary-btn { width: 100%; }
+  .card-actions .ghost-btn { flex: 1 1 auto; justify-content: center; }
+  .modal-sheet { padding: 16px 14px 22px; }
+}
+
+@media (min-width: 640px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .tips-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+}
+
 @media (min-width: 768px) {
   body { padding-bottom: 0; }
   .desktop-nav { display: flex; }
@@ -664,12 +704,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .search-form { padding: 16px; }
   .search-inputs { grid-template-columns: 1fr auto 1fr; align-items: center; }
   .swap-btn { margin: 0; }
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
   .two-col { grid-template-columns: 1fr 1fr; }
-  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 28px; }
   .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; }
   .footer-copy { white-space: nowrap; }
   .modal-backdrop { align-items: center; padding: 20px; }
   .modal-sheet { border-radius: 22px; }
   .toast { bottom: 28px; }
+}
+
+@media (min-width: 1400px) {
+  .container { max-width: 1220px; }
+  .hero-card { padding: 34px 36px 26px; }
+  .card-grid { gap: 18px; }
 }
