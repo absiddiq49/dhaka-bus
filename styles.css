@@ -61,10 +61,10 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; overflow-x: clip; }
 body {
-  font-family: 'Noto Sans Bengali', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.62;
   padding-bottom: 86px;
   transition: background 0.2s, color 0.2s;
   -webkit-font-smoothing: antialiased;
@@ -73,23 +73,107 @@ body {
 html[lang="bn"] * {
   letter-spacing: 0 !important;
 }
-/* iOS Safari / WebKit fix: Noto Sans Bengali variable font breaks conjunct shaping on iPhone.
-   Use native Kohinoor Bangla / Bangla Sangam MN on iOS, keeping Noto Sans Bengali on Android & Windows. */
-@supports (-webkit-touch-callout: none) {
-  body,
-  html[lang="bn"] body {
-    font-family: 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', 'Inter', sans-serif !important;
-  }
-  button, input, select, textarea {
-    font-family: 'Kohinoor Bangla', 'Bangla Sangam MN', 'Hind Siliguri', 'Inter', sans-serif !important;
-  }
-  .bus-name {
-    font-weight: 600;
-  }
-}
 button, input, select, textarea {
   font-family: inherit;
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+/* Professional Animated Splash Screen */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--hero-grad);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.splash-logo-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+.splash-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  animation: splashPulse 1.2s ease-out infinite;
+}
+.splash-logo {
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  animation: splashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.splash-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  animation: splashFadeUp 0.55s 0.1s ease both;
+}
+.splash-sub {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.88);
+  animation: splashFadeUp 0.55s 0.18s ease both;
+}
+.splash-bar {
+  width: 140px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.splash-bar-fill {
+  height: 100%;
+  width: 0;
+  background: #fff;
+  border-radius: 999px;
+  animation: splashLoad 0.95s ease-out forwards;
+}
+@keyframes splashPop {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes splashPulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes splashFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splashLoad {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-ring, .splash-logo, .splash-title, .splash-sub, .splash-bar-fill { animation: none; }
 }
 
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
@@ -343,7 +427,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .tip-card p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
 /* Results */
-.results-section { margin-top: 24px; }
+.results-section { margin-top: 24px; scroll-margin-top: 76px; }
 .results-header, .section-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
   gap: 12px; margin-bottom: 14px;

@@ -579,9 +579,14 @@
     });
 
     document.getElementById('homeTips').style.display = 'none';
-    document.getElementById('resultsSection').style.display = 'block';
+    const resultsEl = document.getElementById('resultsSection');
+    resultsEl.style.display = 'block';
     updateSaveButton();
     renderResults();
+    // Scroll directly to the bus list so users immediately see results without scrolling manually
+    requestAnimationFrame(() => {
+      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   function isRoutePairSaved(fromId, toId) {
@@ -1039,6 +1044,14 @@
 
   /* Event Wiring */
   document.addEventListener('DOMContentLoaded', () => {
+    const splash = document.getElementById('splashScreen');
+    if (splash) {
+      setTimeout(() => {
+        splash.classList.add('hide');
+        setTimeout(() => splash.remove(), 500);
+      }, 1000);
+    }
+
     applyTheme();
     applyLanguage();
 
